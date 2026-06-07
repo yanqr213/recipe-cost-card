@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2f6f4e">
+    <meta name="description" content="Offline recipe cost card PWA for kitchen cost control.">
+    <title>Recipe Cost Card</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Kitchen ops cost tool</p>
+        <h1>Recipe Cost Card</h1>
+      </div>
+      <div class="top-actions">
+        <button id="install-button" type="button" hidden>Install</button>
+        <button id="print-button" type="button">Print</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel recipe-panel" aria-labelledby="recipe-title">
+        <h2 id="recipe-title">Recipe Inputs</h2>
+        <div class="settings-grid">
+          <label>Currency <input id="currency" maxlength="8"></label>
+          <label>Servings <input id="servings" type="number" min="1" step="1"></label>
+          <label>Selling price <input id="selling-price" type="number" min="0" step="0.01"></label>
+          <label>Batches <input id="batches" type="number" min="1" step="1" value="1"></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ingredient</th>
+                <th>Pack qty</th>
+                <th>Pack unit</th>
+                <th>Pack cost</th>
+                <th>Waste %</th>
+                <th>Recipe qty</th>
+                <th>Recipe unit</th>
+                <th>Sub cost</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="ingredient-rows"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button id="add-row" type="button">Add Ingredient</button>
+          <button id="save" type="button">Save</button>
+          <button id="clear" type="button" class="secondary">Clear</button>
+        </div>
+        <p id="status" role="status">Saved locally in this browser.</p>
+      </section>
+
+      <section class="panel summary-panel" aria-labelledby="summary-title">
+        <h2 id="summary-title">Cost Card</h2>
+        <div class="metric-grid">
+          <article><span>Total recipe cost</span><strong id="total-cost">0</strong></article>
+          <article><span>Cost per serving</span><strong id="cost-serving">0</strong></article>
+          <article><span>Gross profit</span><strong id="profit-serving">0</strong></article>
+          <article><span>Gross margin</span><strong id="margin">0%</strong></article>
+        </div>
+        <label class="toggle"><input id="substitute-toggle" type="checkbox"> Use substitute cost scenario</label>
+        <h3>Ingredient Costs</h3>
+        <ul id="cost-list" class="plain-list"></ul>
+      </section>
+
+      <section class="panel shopping-panel" aria-labelledby="shopping-title">
+        <div class="title-row">
+          <h2 id="shopping-title">Shopping List</h2>
+          <div class="actions compact">
+            <button id="export-json" type="button">JSON</button>
+            <button id="export-csv" type="button">CSV</button>
+            <label class="file-button">Import JSON <input id="import-json" type="file" accept="application/json,.json"></label>
+            <label class="file-button">Import CSV <input id="import-csv" type="file" accept="text/csv,.csv"></label>
+          </div>
+        </div>
+        <ul id="shopping-list" class="plain-list"></ul>
+      </section>
+    </main>
+
+    <section class="print-card" aria-hidden="true">
+      <h1>Recipe Cost Card</h1>
+      <p id="print-summary"></p>
+      <ul id="print-ingredients"></ul>
+    </section>
+
+    <script src="./costing.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

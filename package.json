@@ -1,0 +1,18 @@
+{
+  "name": "recipe-cost-card",
+  "version": "1.0.0",
+  "description": "Zero-build offline PWA for recipe cost cards and kitchen margin planning.",
+  "main": "costing.js",
+  "scripts": {
+    "test": "node --test tests/smoke.test.js"
+  },
+  "keywords": [
+    "recipe",
+    "costing",
+    "pwa",
+    "kitchen",
+    "margin"
+  ],
+  "license": "MIT",
+  "devDependencies": {}
+}

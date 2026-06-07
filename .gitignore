@@ -1,0 +1,10 @@
+node_modules/
+.playwright-cli/
+coverage/
+dist/
+build/
+*.log
+recipe-cost-card.json
+recipe-cost-card.csv
+.DS_Store
+Thumbs.db

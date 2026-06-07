@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="Recipe Cost Card icon">
+  <rect width="192" height="192" rx="32" fill="#2f6f4e"/>
+  <rect x="42" y="34" width="108" height="124" rx="12" fill="#fcfff9"/>
+  <path d="M62 66h68M62 92h68M62 118h44" stroke="#2f6f4e" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="132" cy="126" r="20" fill="#f4c95d"/>
+  <path d="M132 113v26M120 126h24" stroke="#1f2933" stroke-width="7" stroke-linecap="round"/>
+</svg>
